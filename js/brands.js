@@ -95,13 +95,16 @@
       }, reduced ? 0 : 200);
     }));
 
+    // Real creators from past Snoball campaigns (credentials deck and SnoBoard), led by US and global voices because
+    // the site sells into the US market. Audience sizes checked Nov 2026.
+    // Photos in assets/img/creators are each creator's public profile picture (YouTube or X), saved Nov 2026.
     const CREATORS = [
-      { label: 'Developer educator', platform: 'YouTube', topic: 'AI & coding' },
-      { label: 'Founder voice', platform: 'LinkedIn', topic: 'B2B & startups' },
-      { label: 'Tech operator', platform: 'X', topic: 'Productivity tools' },
-      { label: 'Product reviewer', platform: 'YouTube', topic: 'Tech & software' },
-      { label: 'Growth strategist', platform: 'LinkedIn', topic: 'Growth & marketing' },
-      { label: 'AI explainer', platform: 'Instagram', topic: 'AI tools & tips' },
+      { label: 'Ruben Hassid', img: 'ruben-hassid', platform: 'LinkedIn', topic: 'AI education', reach: '868K' },
+      { label: 'Tiffany Fong', img: 'tiffany-fong', platform: 'X', topic: 'Tech & crypto', reach: '987K' },
+      { label: 'Rohan Paul', img: 'rohan-paul', platform: 'X', topic: 'AI research', reach: '161K' },
+      { label: 'Linas Beliūnas', img: 'linas-beliunas', platform: 'LinkedIn', topic: 'Fintech & AI', reach: '655K' },
+      { label: 'Ishan Sharma', img: 'ishan-sharma', platform: 'YouTube', topic: 'AI tools & careers', reach: '2.2M' },
+      { label: 'Sarthak Ahuja', img: 'sarthak-ahuja', platform: 'Instagram', topic: 'Business & finance', reach: '3.8M' },
     ];
     const people = ws.querySelector('[data-people]');
     const paint = (channel) => {
@@ -109,7 +112,8 @@
         const row = document.createElement('div');
         row.className = 'ws__person';
         row.style.animationDelay = `${i * 60}ms`;
-        row.innerHTML = `<i>${c.label[0]}</i><span><b></b><small></small></span><em>Example</em>`;
+        row.innerHTML = `<i><img src="assets/img/creators/${c.img}.jpg" alt="" width="40" height="40" loading="lazy"></i><span><b></b><small></small></span><em></em>`;
+        row.querySelector('em').textContent = c.reach;
         row.querySelector('b').textContent = c.label;
         row.querySelector('small').textContent = `${c.platform} · ${c.topic}`;
         return row;
@@ -228,7 +232,6 @@
     const body = root.querySelector('[data-case-body]');
     const scroller = root.querySelector('[data-case-scroll]');
     const thumb = root.querySelector('.b-case__thumb');
-    const NUM = ['01', '02', '03'];
     const syncThumb = () => {
       const max = scroller.scrollHeight - scroller.clientHeight;
       const room = thumb.parentElement.offsetHeight - thumb.offsetHeight;
@@ -241,10 +244,8 @@
       const text = t.querySelector('.b-ctab__desc');
       if (title) title.textContent = kind;
       if (desc) desc.innerHTML = text.innerHTML;
-      root.querySelector('[data-case-num]').textContent = `${NUM[i]} / Case study`;
-      root.querySelector('[data-tab-case]').textContent = t.querySelector('.b-ctab__title').dataset.case;
-      root.querySelector('[data-case-kind]').textContent = kind;
-      root.querySelector('[data-tab-desc2]').textContent = text.textContent.replace(/\s+/g, ' ').trim();
+      const tpl = root.querySelectorAll('template[data-case-tpl]')[i];
+      if (tpl) body.replaceChildren(tpl.content.cloneNode(true));
       scroller.scrollTop = 0;
       syncThumb();
     };

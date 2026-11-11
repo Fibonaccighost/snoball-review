@@ -414,3 +414,12 @@
   }
 }
 @media (min-width: 1101px) and (prefers-reduced-motion: reduce) { .cr-brands__grid .cr-brands__glow { transition: none; } }
+
+/* Reel gallery: each panel plays the creator's reel; the label names the creator and links to the reel (Nov 2026) */
+.cr-gallery__panel { overflow: hidden; background: #000; }
+.cr-reel__embed { position: absolute; left: 0; top: -54px; width: 100%; height: calc(100% + 54px + 200px); border: 0; background: #000; transform: scale(1.33); transform-origin: 50% 54px; } /* hides Instagram's header and footer; the reel fills the panel */
+a.cr-reel__label { z-index: 2; padding: 4px 12px; border-radius: 999px; background: rgba(0, 0, 0, .64); color: #fff; font-weight: 400; text-decoration: none; transition: background-color .3s cubic-bezier(.22, 1, .36, 1); }
+a.cr-reel__label b { font-weight: 700; }
+a.cr-reel__label:hover { background: rgba(0, 0, 0, .86); }
+a.cr-reel__label:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 1100px) { .cr-gallery__panel { position: relative; } .cr-reel__label { left: 12px; bottom: 16px; } }

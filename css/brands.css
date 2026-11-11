@@ -828,3 +828,42 @@ em.b-tech__strong { font-style: italic; }
 @keyframes b-story-2 { 0%, 50% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
 @keyframes b-slide-1 { 0%, 49.9% { opacity: 1; visibility: visible; } 50%, 100% { opacity: 0; visibility: hidden; } }
 @keyframes b-slide-2 { 0%, 49.9% { opacity: 0; visibility: hidden; } 50%, 100% { opacity: 1; visibility: visible; } }
+
+/* ---------- Real creators, report figures, collaboration embeds and case studies (Nov 2026) ---------- */
+.ws__person em { white-space: nowrap; }
+.ws__bars b { font-size: 14px; line-height: 20px; font-weight: 700; color: #2c2432; opacity: 0; transition: opacity .3s var(--b-curve) .4s; }
+.ws__screen.is-active .ws__bars b { opacity: 1; }
+.sui__stats { display: flex; gap: 12px; margin-top: 16px; }
+.sui__stats span { flex: 1; padding: 8px 12px; border-radius: 12px; background: #faf9fc; box-shadow: inset 0 0 0 1px #eee9f3; font-size: 12px; line-height: 16px; color: #897d8c; }
+.sui__stats b { display: block; font-size: 20px; line-height: 28px; letter-spacing: -0.02em; color: #55319b; }
+.sui__wave--short { height: 152px; margin-top: 16px; }
+.sui__head, .ws__chart-head { gap: 4px 12px; flex-wrap: wrap; }
+/* Collaboration cards: the post plays inside the frame and the caption links to it */
+.b-tcard { pointer-events: auto; }
+.b-tcard__video { position: relative; overflow: hidden; }
+.b-tcard__embed { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.b-tcard__embed--ig { top: -54px; height: calc(100% + 54px + 160px); transform: scale(1.33); transform-origin: 50% 54px; } /* hides Instagram's header and footer strips; the reel fills the frame */
+.b-tcard__embed--yt { background: #000; }
+.b-tcard__embed--x { background: #fff; }
+a.b-tcard__name { text-decoration: none; transition: color .3s var(--b-curve); }
+a.b-tcard__name:hover { color: var(--b-violet); }
+a.b-tcard__name:focus-visible { outline: 2px solid var(--b-violet); outline-offset: 4px; border-radius: 4px; }
+/* Case study pages inside the scroll box */
+.b-case__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+.b-case__stats span { padding: 12px; border-radius: 12px; background: var(--b-pink-card); box-shadow: inset 0 0 0 1px #eadcf4; font-size: 12px; line-height: 16px; color: #6f6478; }
+.b-case__stats b { display: block; margin-bottom: 4px; font-size: 24px; line-height: 32px; letter-spacing: -0.02em; color: #55319b; }
+.b-case__h { margin: 24px 0 0; font-size: 12px; line-height: 16px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #a078c2; }
+.b-case__h + .b-case__desc { margin-top: 8px; }
+.b-case__list { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 16px; line-height: 24px; color: rgba(0, 0, 0, .64); }
+.b-case__list li { position: relative; padding-left: 16px; }
+.b-case__list li::before { content: ""; position: absolute; left: 0; top: 10px; width: 4px; height: 4px; border-radius: 50%; background: #a838d0; }
+.b-case__status { margin-top: 24px; }
+@media (max-width: 1100px) {
+  .b-case__stats { grid-template-columns: repeat(2, 1fr); }
+  .sui__stats { flex-wrap: wrap; }
+  .sui__stats span { flex: 1 1 40%; }
+  .sui__wave--short { height: 112px; }
+}
+/* Creator profile photos in the hero list and the shortlist card */
+.ws__person > i, .sui__people i.sui__ph { overflow: hidden; }
+.ws__person > i img, .sui__ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
