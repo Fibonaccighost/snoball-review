@@ -1,0 +1,17 @@
+# Supabase free projects pause after ~7 days idle, which breaks the comment tool. Read one row every 3 days.
+name: Keep comments backend awake
+on:
+  schedule:
+    - cron: "17 6 */3 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read one comment
+        env:
+          # Same publishable key the pages ship; row-level security limits it.
+          KEY: sb_publishable_K_lqISfxJCKa1waMj0X49Q_MTiQOgHV
+        run: |
+          curl -sf -m 30 "https://rpwkdgypubyflujwgqig.supabase.co/rest/v1/comments?select=id&limit=1" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY"
